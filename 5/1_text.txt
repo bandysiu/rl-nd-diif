@@ -1,0 +1,45 @@
+2025-05-06 12:55:13.566556: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1746536113.886053      13 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1746536113.987565      13 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+/usr/local/lib/python3.11/dist-packages/gym/core.py:317: DeprecationWarning: WARN: Initializing wrapper in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.
+  deprecation(
+/usr/local/lib/python3.11/dist-packages/gym/wrappers/step_api_compatibility.py:39: DeprecationWarning: WARN: Initializing environment in old step API which returns one bool instead of two. It is recommended to set `new_step_api=True` to use new step API. This will be the default behaviour in future.
+  deprecation(
+PARAMETRAI (juos galite keisti pagal žemiau pateiktus pastebėjimus)
+
+batch_size (pvz., 32 → 64 arba 16) Padidinus: sumažės triukšmas atnaujinimuose, bet modelis gali mokytis lėčiau (nes reikia daugiau duomenų per atnaujinimą).
+
+Sumažinus: greitesni atnaujinimai, bet didesnis atsitiktinumas – gali būti nestabilus mokymasis.
+
+learning_rate (pvz., 0.001 → 0.0005 arba 0.01) Padidinus: modelis mokosi greičiau, bet gali „praleisti“ optimalų sprendimą (netikslūs svoriai).
+
+Sumažinus: mokosi stabiliau, bet lėčiau.
+
+gamma (pvz., 0.99 → 0.95 arba 0.999) Sumažinus: agentas labiau orientuosis į trumpalaikę naudą, greičiau mokysis.
+
+Padidinus: labiau orientuosis į ilgalaikę naudą, bet reikės daugiau laiko tinkamai išmokti.
+
+epsilon (pradinis tyrinėjimo lygis) Padidinus virš 1.0: daugiau atsitiktinių veiksmų pradžioje – geresnis pasaulio pažinimas, bet neefektyvus startas.
+
+Sumažinus (pvz., 0.8): greičiau pradės remtis išmoktu, bet gali per mažai ištirti veiksmų.
+
+epsilon_decay (pvz., 0.995 → 0.99 arba 0.999) Padidinus (pvz., 0.999): ilgiau tirinėja, o tai gali padėti rasti geresnius veiksmus.
+
+Sumažinus (pvz., 0.98): greičiau pereina prie išmokto elgesio, bet gali likti neištirtų gerų strategijų.
+
+epsilon_min (pvz., 0.01 → 0.05) Padidinus: agentas visada šiek tiek tirinėja, net ir pabaigoje – padeda išvengti „permokymo“.
+
+Sumažinus: agentas galiausiai visiškai pasikliauja išmokimu, kas gali būti rizikinga, jei mokymasis buvo netobulas.
+
+Q-tinklo kūrimas + OPTIMIZERIS (dažniausiai naudojamas Adam)
+
+2025-05-06 12:55:30.914097: E external/local_xla/xla/stream_executor/cuda/cuda_driver.cc:152] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+
+Epizodo progresija: Pradžioje agentas gauna mažus atlygius (pvz., 14, 22, 20), tačiau vėliau atlygis pradeda kisti – kartais didėja (pvz., 42, 79). Tai rodo, kad agentas pradeda gerinti savo veiksmus.
+
+Vėlesniuose etapuose atlygis tampa didesnis, pvz., 126 (epizodas 70) ir 90 (epizodas 92), kas rodo, kad agentas išmoksta geresnes strategijas.
+
+Epsilon mažėjimas: Epsilon pradeda mažėti nuo 0.9950 (epizodas 0) iki 0.6058 (epizodas 99). Tai rodo, kad agentas pradeda mažiau eksperimentuoti ir labiau pasikliauti savo išmoktomis žiniomis, todėl pradeda rinkti didesnius atlygius.
+
+Atlygio svyravimai: Atlygis svyruoja per epizodus, bet su laiku jis tampa stabilesnis ir didesnis, kai agentas daugiau pasikliauja savo išmoktomis strategijomis. Vėlesni epizodai rodo aukštus atlygius, pvz., 87 (epizodas 87) ir 81 (epizodas 99).

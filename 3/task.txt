@@ -1,0 +1,33 @@
+Topic:
+SARSA Algorithm Hyperparameter Tuning and Learning Curve Analysis for FrozenLake Environment
+
+Objective:
+To improve the SARSA training process by introducing configurable hyperparameters, providing more frequent console output for progress monitoring, and generating a single, clear learning curve visualization upon completion of training.
+
+Theoretical Background:
+SARSA Algorithm: On-policy Temporal Difference (TD) learning algorithm used in reinforcement learning to find an optimal policy for a given Markov Decision Process (MDP). It learns a Q-value function by observing (state, action, reward, next state, next action) transitions.
+FrozenLake-v1 Environment: A grid-world environment from Gymnasium where an agent navigates from a start state to a goal state, avoiding holes. The environment can be slippery (stochastic transitions).
+Hyperparameters: alpha (learning rate), gamma (discount factor), epsilon (exploration rate), epsilon_decay, epsilon_min (for ε-greedy exploration), max_steps (maximum steps per episode), n_sarsa_episodes (total training episodes).
+Reward Shaping: Modifying the reward function to guide the agent's learning towards desired behaviors (e.g., penalizing falling into holes, rewarding reaching the goal).
+Learning Curve: A plot showing the agent's performance (e.g., total reward per episode) over time, indicating the learning progress.
+Task:
+Refine the existing SARSA training code to facilitate easier experimentation with hyperparameters, provide more immediate feedback during training, and present a cleaner, consolidated learning curve.
+
+Procedure / Methodology:
+Environment Initialization: Ensured the FrozenLake-v1 environment is initialized with gymnasium and numpy imports at the beginning of the training cell (EqB71pxFJvbO) for self-containment.
+Hyperparameter Configuration: Introduced a dedicated section for SARSA hyperparameters (alpha, gamma, epsilon, epsilon_decay, epsilon_min, max_steps, n_sarsa_episodes) at the top of the cell (EqB71pxFJvbO) for easy modification.
+Console Logging Frequency: Changed the console logging frequency for average reward and epsilon from every 500 episodes to every 100 episodes, providing more granular progress updates.
+Learning Curve Visualization: Modified the plotting logic to collect all rewards throughout the training and then generate a single, comprehensive learning curve plot after all n_sarsa_episodes have been completed, rather than plotting periodically within the loop.
+Results Obtained:
+The execution of the modified cell (EqB71pxFJvbO) resulted in:
+
+Console output showing the average reward and epsilon every 100 episodes for n_sarsa_episodes = 5000:
+Episode 100 | Avg Reward: 0.04 | Epsilon: 0.606
+...
+Episode 5000 | Avg Reward: 0.11 | Epsilon: 0.010
+A final plot (SARSA Learning Curve) displaying the total reward obtained in each of the 5000 episodes, illustrating the overall learning trend.
+Results Analysis:
+The console output provided real-time insights into the agent's learning progress. The average reward showed an increasing trend over the training, and the epsilon value decayed, indicating a successful shift from exploration to exploitation as learning progressed. The final learning curve plot offered a comprehensive visualization of the agent's performance trend across all episodes. This setup allows for quick assessment of how different hyperparameters affect the learning process and the final performance of the SARSA agent in the FrozenLake environment.
+
+Conclusions:
+The modifications successfully enhanced the SARSA training script by making it more configurable and user-friendly for analysis. The ability to easily adjust hyperparameters, combined with more frequent console updates and a consolidated learning curve plot, significantly improves the efficiency of experimenting with and understanding the SARSA algorithm's behavior in the FrozenLake environment. The agent learned to achieve an average reward in the given FrozenLake environment, demonstrating the effectiveness of the SARSA algorithm and the chosen reward shaping strategy.

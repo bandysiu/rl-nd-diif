@@ -1,0 +1,31 @@
+Verčių iteracija Iteration 1, Delta: 1.000000 – Tai pirmas iteracijos žingsnis, ir delta (didžiausias pokytis) yra 1. Tai rodo, kad pradžioje agento žinios apie būsenas buvo visiškai neinformatyvios.
+
+Iteration 2, Delta: 0.990000, Iteration 3, Delta: 0.980100... – Kiekvienos iteracijos metu, agentas tikslina savo būsenų vertes, mažindamas pokytį (delta). Kiekviena iteracija pritaiko naujas vertes, kurios artėja prie galutinės konvergencijos.
+
+Iteration 7, Delta: 0.000000 – Paskutinėje iteracijoje delta yra labai maža, tai rodo, kad vertės jau sukonvergavo ir nebesikeičia, todėl agentas pasiekė optimalią politiką.
+
+Optimali politika Optimal Policy (0 = left, 1 = down, 2 = right, 3 = up):
+
+lua Kopijuoti Redaguoti [[1 2 1 0] [1 0 1 0] [2 1 1 0] [0 2 2 0]] Tai 4x4 matrica, kur kiekvienas skaičius atitinka rekomenduojamą veiksmą kiekvienoje būsenoje:
+
+1 = down (žemyn)
+
+2 = right (dešinėn)
+
+0 = left (kairėn)
+
+3 = up (aukštyn)
+
+Pavyzdžiui:
+
+Pirmoje eilutėje (būsena 0) agentas pirmiausia turi eiti žemyn (1), tada dešinėn (2), ir taip toliau.
+
+Ketvirtoje eilutėje (būsena 12–15) agentas dažnai eina į dešinę (2) arba kairę (0), priklausomai nuo situacijos.
+
+Išvados:
+
+Verčių iteracija baigiasi, kai pokytis tarp iteracijų tampa labai mažas, rodančią, kad vertės jau konvergavo į stabilias reikšmes.
+
+Optimali politika leidžia agentui pasirinkti geriausius veiksmus, kad pasiektų tikslą (t.y., pasiektų tikslą ir išvengtų duobių), priklausomai nuo būsenos. Tai pagrindžia agento sprendimus, kurie yra suderinti su optimaliu sprendimu už visą aplinką.
+
+Pabaigai, agentas veiks pagal šią politiką, kad pasiektų galutinį tikslą (būseną 15), nes šios vertės ir veiksmai optimizuoti pasiekimui su minimaliais nuostoliais.
